@@ -9,4 +9,4 @@ Official landing, first-install welcome, privacy, terms and support site for htt
 - Deploy only this Worker via an authorized Cloudflare account: `npx wrangler deploy`. The existing custom domain and Worker name are preserved. Do not change licensing infrastructure, product availability or extension source.
 - See [website release verification and store checklist](docs/website-verification.md).
 
-The site does not initiate checkout or verify a payment; both Checkout returns and the first installation open the same public homepage. Commercial release remains closed until separately approved.
+The site does not initiate checkout or verify a payment; both Checkout returns and the first installation open the same public homepage. The published offer is an optional $2.99 USD one-time purchase through standard Stripe Checkout. Tinker and Company is the merchant of record. Only the extension can start Checkout. Verify the deployed disclosures before enabling public admission.

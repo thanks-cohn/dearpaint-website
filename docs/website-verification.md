@@ -1,3 +1,5 @@
+> Historical pre-release record. The current $2.99 USD one-time purchase disclosures are in worker.js. Use the chrome-store-release branch of thanks-cohn/paintx for current submission materials.
+
 # DearPaint website and Chrome Web Store handoff
 
 Date: 2026-12-29. Scope: `thanks-cohn/dearpaint-website` only. Baseline website main: `8503e7d46a85aa115a839b8cb4ddab56e1610c2d`. Read-only references: the live ReDown landing and its website's index, legal, support and redirect structure; qualified extension `thanks-cohn/paintx`, production-readiness at `00f8f8e164073146439ec7e885d79ce67d18f39c` (branch head confirmed). Source reviewed: STORE.md, REPORT.md, NOTIFICATIONS.md, manifest, live manifest build override, launch.js, licensing client/UI/profile/contract and Supabase schema, service, handler and mail implementation. The checked-in manifest is the sandbox template; the live build produces MV3 version 0.3.0 with the exact production Supabase host permission. No broad access, content scripts or tabs permission.

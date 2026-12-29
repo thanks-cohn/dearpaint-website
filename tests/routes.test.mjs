@@ -17,7 +17,7 @@ for (const path of ['/', '/privacy', '/terms', '/support']) test('route and comm
   assert.match(body, /<footer>/);
   for (const link of ['/', '/privacy', '/terms', '/support']) assert.ok(body.includes('href="' + link + '"'));
   assert.ok(body.includes('rel="canonical" href="' + site + path + '"'));
-  assert.doesNotMatch(body, /ReDown|Chutey|Tinker Software|raw\.githubusercontent|cloudflareinsights|<script|\blifetime\b|\$\d|checkout\.stripe\.com/i);
+  assert.doesNotMatch(body, /ReDown|Chutey|Tinker Software|raw\.githubusercontent|cloudflareinsights|<script|\blifetime\b|coming soon|purchases are closed|checkout\.stripe\.com/i);
   const head = await fetchPage(path, {method: 'HEAD'});
   assert.equal(head.status, 200); assert.equal(await head.text(), '');
 });
@@ -26,15 +26,15 @@ test('welcome and indistinguishable checkout returns; no state or secrets accept
   for (const query of ['?session_id=private-fixture', '?status=success', '?status=cancel', '?recovery=private-fixture']) {
     assert.equal(await (await fetchPage('/' + query)).text(), base);
   }
-  for (const text of ['Welcome to DearPaint.', 'Commercial release coming soon.', 'Only verified payment activates DearPaint+', 'Check license', 'cancelled', 'free']) assert.ok(base.includes(text));
+  for (const text of ['Welcome to DearPaint.', '$2.99 USD','one-time purchase','Tinker and Company','non-refundable except where required by applicable law', 'Only verified payment activates DearPaint+', 'Check license', 'cancelled', 'free']) assert.ok(base.includes(text));
 });
 test('privacy, terms and support disclose actual practices', async () => {
   const privacy = await (await fetchPage('/privacy')).text();
-  for (const phrase of ['Cloudflare','Stripe','Supabase','Resend','IndexedDB','30 days','expiration is not a promise of deletion','developer@tinker.services','Limited Use','private key','recovery-code hashes','one upon first installation'.replace('one','once')]) assert.ok(privacy.includes(phrase), phrase);
+  for (const phrase of ['merchant of record','Cloudflare','Stripe','Supabase','Resend','IndexedDB','30 days','expiration is not a promise of deletion','developer@tinker.services','Limited Use','private key','recovery-code hashes','one upon first installation'.replace('one','once')]) assert.ok(privacy.includes(phrase), phrase);
   const terms = await (await fetchPage('/terms')).text();
-  for (const phrase of ['one-time purchase','three installation slots','72 hours','24 hours','mandatory consumer protections','non-refundable except where required by applicable law','Tinker and Company','Texas, United States','currently closed']) assert.ok(terms.includes(phrase), phrase);
+  for (const phrase of ['one-time purchase','three installation slots','72 hours','24 hours','mandatory consumer protections','non-refundable except where required by applicable law','Tinker and Company','Texas, United States','$2.99 USD','merchant of record']) assert.ok(terms.includes(phrase), phrase);
   const support = await (await fetchPage('/support')).text();
-  for (const phrase of ['Restore purchase','Manage license','Show recovery code','Check license','Resume checkout','Show installation ID','developer@tinker.services','No self-service slot removal']) assert.ok(support.includes(phrase), phrase);
+  for (const phrase of ['$2.99 USD','one-time purchase','Restore purchase','Manage license','Show recovery code','Check license','Resume checkout','Show installation ID','developer@tinker.services','No self-service slot removal']) assert.ok(support.includes(phrase), phrase);
 });
 for (const name of ['hero','draw','layers','export']) test('self-hosted image ' + name, async () => {
   const path = '/assets/' + name + '.webp'; const r = await fetchPage(path);

@@ -1,3 +1,5 @@
+> Historical pre-release record. The current $2.99 USD one-time purchase disclosures are in worker.js. Use the chrome-store-release branch of thanks-cohn/paintx for current submission materials.
+
 # DearPaint Chrome Web Store submission draft
 Source: production-readiness at 00f8f8e164073146439ec7e885d79ce67d18f39c; site owner directions 2026-12-29. This is a preparation document, not a dashboard submission. Store copy must be checked against the final uploaded archive. Do not make a price public or enable checkout.
 
