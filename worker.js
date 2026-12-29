@@ -176,24 +176,24 @@ function html(path, title, description, content, canonical = true) {
     nav(path, 'footer-links', true) + '</footer></div></body></html>';
 }
 function redirect(location) {
-  return new Response(null, {status: 308, headers: {...headers, Location: location, 'Cache-Control': 'no-store'}});
+  return new Response(null, {status: 308, headers: {...headers, Location: location, 'Cache-Control': 'no-store, no-transform'}});
 }
 export default {
   async fetch(request) {
     const url = new URL(request.url);
     if (request.method !== 'GET' && request.method !== 'HEAD') {
-      return new Response(null, {status: 405, headers: {...headers, Allow: 'GET, HEAD', 'Cache-Control': 'no-store'}});
+      return new Response(null, {status: 405, headers: {...headers, Allow: 'GET, HEAD', 'Cache-Control': 'no-store, no-transform'}});
     }
     const path = url.pathname;
     if (url.protocol === 'http:') return redirect(origin + path);
     if (path === '/dearpaint' || path === '/dearpaint/') return redirect(origin + '/');
     if (['/privacy/', '/terms/', '/support/'].includes(path)) return redirect(origin + path.slice(0, -1));
     if (assets.has(path)) return new Response(request.method === 'HEAD' ? null : assets.get(path), {
-      headers: {...headers, 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400'},
+      headers: {...headers, 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400, no-transform'},
     });
     const page = pages.get(path);
     const content = page ? html(path, ...page) : html('', 'Page not found | DearPaint', 'Return to DearPaint.', '<section class="policy"><h1>Page not found.</h1><p><a href="/">Return to DearPaint</a></p></section>', false);
     return new Response(request.method === 'HEAD' ? null : content, {status: page ? 200 : 404,
-      headers: {...headers, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'}});
+      headers: {...headers, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, no-transform'}});
   },
 };

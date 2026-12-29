@@ -10,6 +10,7 @@ for (const path of ['/', '/privacy', '/terms', '/support']) test('route and comm
   assert.equal(r.headers.get('content-type'), 'text/html; charset=utf-8');
   assert.match(r.headers.get('content-security-policy'), /default-src 'none'; img-src 'self'/);
   assert.equal(r.headers.get('referrer-policy'), 'no-referrer');
+  assert.match(r.headers.get('cache-control'), /no-store, no-transform/);
   assert.match(r.headers.get('strict-transport-security'), /max-age=31536000/);
   const body = await r.text();
   assert.match(body, /name="viewport"/);
