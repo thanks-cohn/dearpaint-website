@@ -1,0 +1,1 @@
+{"name":"dearpaint-website","private":true,"type":"module","scripts":{"test":"node --test tests/routes.test.mjs","preview":"node tests/preview.mjs"}}

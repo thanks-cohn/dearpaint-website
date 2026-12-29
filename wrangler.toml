@@ -3,3 +3,8 @@ main = "worker.js"
 compatibility_date = "2026-12-29"
 workers_dev = false
 routes = [{ pattern = "dearpaint.online", custom_domain = true }]
+
+[[rules]]
+type = "Data"
+globs = ["**/*.webp"]
+fallthrough = true

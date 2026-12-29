@@ -1,3 +1,12 @@
 # DearPaint website
 
-Dedicated landing page for https://dearpaint.online/. Transplanted from the Tinker Software DearPaint page. Artwork references the original repositories; navigation links return to Tinker Software. Deploy with `npx wrangler deploy` using an authorized Cloudflare account. No payment configuration or extension code is included.
+Official landing, first-install welcome, privacy, terms and support site for https://dearpaint.online/. Only DearPaint is featured. The Cloudflare Worker serves the four artwork files directly from its binary modules; no third-party image, analytics or payment requests are made by the page.
+
+## Verify and deploy
+
+- Node 24: `npm test` (route, disclosure, security headers, asset equality, return and redirect checks).
+- Run `npm run preview` in another terminal. With Playwright and Chromium installed, `node tests/browser.cjs` checks all routes at 320, 390, 768 and 1280 px, loaded images and navigation. Set `CHROMIUM` to an installed executable and `SITE_URL=https://dearpaint.online` for live testing.
+- Deploy only this Worker via an authorized Cloudflare account: `npx wrangler deploy`. The existing custom domain and Worker name are preserved. Do not change licensing infrastructure, product availability or extension source.
+- See [website release verification and store checklist](docs/website-verification.md).
+
+The site does not initiate checkout or verify a payment; both Checkout returns and the first installation open the same public homepage. Commercial release remains closed until separately approved.

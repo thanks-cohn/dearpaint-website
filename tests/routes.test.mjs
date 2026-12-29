@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { worker } from './load-worker.mjs';
+const site = 'https://dearpaint.online';
+const fetchPage = (path, options) => worker.fetch(new Request(site + path, options));
+
+for (const path of ['/', '/privacy', '/terms', '/support']) test('route and common navigation: ' + path, async () => {
+  const r = await fetchPage(path); assert.equal(r.status, 200);
+  assert.equal(r.headers.get('content-type'), 'text/html; charset=utf-8');
+  assert.match(r.headers.get('content-security-policy'), /default-src 'none'; img-src 'self'/);
+  assert.equal(r.headers.get('referrer-policy'), 'no-referrer');
+  assert.match(r.headers.get('strict-transport-security'), /max-age=31536000/);
+  const body = await r.text();
+  assert.match(body, /name="viewport"/);
+  assert.match(body, /<footer>/);
+  for (const link of ['/', '/privacy', '/terms', '/support']) assert.ok(body.includes('href="' + link + '"'));
+  assert.ok(body.includes('rel="canonical" href="' + site + path + '"'));
+  assert.doesNotMatch(body, /ReDown|Chutey|Tinker Software|raw\.githubusercontent|cloudflareinsights|<script|\blifetime\b|\$\d|checkout\.stripe\.com/i);
+  const head = await fetchPage(path, {method: 'HEAD'});
+  assert.equal(head.status, 200); assert.equal(await head.text(), '');
+});
+test('welcome and indistinguishable checkout returns; no state or secrets accepted', async () => {
+  const base = await (await fetchPage('/')).text();
+  for (const query of ['?session_id=private-fixture', '?status=success', '?status=cancel', '?recovery=private-fixture']) {
+    assert.equal(await (await fetchPage('/' + query)).text(), base);
+  }
+  for (const text of ['Welcome to DearPaint.', 'Commercial release coming soon.', 'Only verified payment activates DearPaint+', 'Check license', 'cancelled', 'free']) assert.ok(base.includes(text));
+});
+test('privacy, terms and support disclose actual practices', async () => {
+  const privacy = await (await fetchPage('/privacy')).text();
+  for (const phrase of ['Cloudflare','Stripe','Supabase','Resend','IndexedDB','30 days','expiration is not a promise of deletion','developer@tinker.services','Limited Use','private key','recovery-code hashes','one upon first installation'.replace('one','once')]) assert.ok(privacy.includes(phrase), phrase);
+  const terms = await (await fetchPage('/terms')).text();
+  for (const phrase of ['one-time purchase','three installation slots','72 hours','24 hours','mandatory consumer protections','non-refundable except where required by applicable law','Tinker and Company','Texas, United States','currently closed']) assert.ok(terms.includes(phrase), phrase);
+  const support = await (await fetchPage('/support')).text();
+  for (const phrase of ['Restore purchase','Manage license','Show recovery code','Check license','Resume checkout','Show installation ID','developer@tinker.services','No self-service slot removal']) assert.ok(support.includes(phrase), phrase);
+});
+for (const name of ['hero','draw','layers','export']) test('self-hosted image ' + name, async () => {
+  const path = '/assets/' + name + '.webp'; const r = await fetchPage(path);
+  assert.equal(r.status, 200); assert.equal(r.headers.get('content-type'), 'image/webp');
+  assert.deepEqual(Buffer.from(await r.arrayBuffer()), readFileSync(new URL('../' + path.slice(1), import.meta.url)));
+});
+test('legacy route, trailing slashes, HTTPS and safe missing pages', async () => {
+  for (const [from,to] of [['/dearpaint','/'],['/dearpaint/','/'],['/privacy/','/privacy'],['/terms/','/terms'],['/support/','/support']]) {
+    const r = await fetchPage(from); assert.equal(r.status, 308); assert.equal(r.headers.get('location'), site + to);
+  }
+  const http = await worker.fetch(new Request('http://dearpaint.online/support')); assert.equal(http.status, 308); assert.equal(http.headers.get('location'), site + '/support');
+  for (const p of ['/not-a-route','/kinetic/start.js','/checkout']) {
+    const r = await fetchPage(p); assert.equal(r.status, 404); assert.match(await r.text(), /Return to DearPaint/);
+  }
+  const r = await fetchPage('/', {method:'POST'}); assert.equal(r.status, 405);
+});
