@@ -65,6 +65,10 @@ test('review link explains safe reload and prevents indexing', async () => {
   assert.match(r.headers.get('x-robots-tag'), /noindex/);
   assert.match(r.headers.get('cache-control'), /no-store/);
   const body = await r.text();
+  assert.match(body, /Choose Restore purchase before opening checkout/);
+  assert.match(body, /Resume checkout/);
+  assert.match(body, /Advanced support → Show installation ID → Copy/);
+  assert.doesNotMatch(body, /[a-zA-Z0-9_-]{43}/);
   assert.match(body, /protect unsaved artwork/);
   assert.match(body, /Refresh the DearPaint editor tab/);
   assert.match(body, /Restore purchase/);
