@@ -135,8 +135,6 @@ const terms = `
 <p>Local editing and licensing have distinct dependencies. Internet access is required for optional online licensing activities, and provider outages can delay confirmation or refresh. See the <a href="/privacy">Privacy Policy</a> for data handling, and <a href="/support">Support</a> for troubleshooting. Save your work before restarting, updating or reinstalling.</p>
 </article>`;
 
-// Keep the unlisted link out of source control. Only public-safe instructions belong here.
-const reviewDigest = "d6991ea657edfaf00cd30f4f27c6a12abd57f16bd643f15cc26395400c4978a4";
 const reviewGuide = `
 <article class="policy"><h1>DearPaint+ review guide</h1>
 <p class="lead">Chrome Web Store reviewers can test premium tools without paying. Use the recovery code in the private Chrome Web Store test instructions.</p>
@@ -202,19 +200,15 @@ export default {
     const path = url.pathname;
     if (url.protocol === 'http:') return redirect(origin + path);
     if (path === '/dearpaint' || path === '/dearpaint/') return redirect(origin + '/');
-    if (['/privacy/', '/terms/', '/support/'].includes(path)) return redirect(origin + path.slice(0, -1));
+    if (['/privacy/', '/terms/', '/support/', '/for-reviewers/'].includes(path)) return redirect(origin + path.slice(0, -1));
     if (assets.has(path)) return new Response(request.method === 'HEAD' ? null : assets.get(path), {
       headers: {...headers, 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400, no-transform'},
     });
-    if (/^\/review\/[a-f0-9]{32}$/.test(path)) {
-      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(path));
-      const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
-      if (digest === reviewDigest) {
-        return new Response(request.method === 'HEAD' ? null :
-          html(path, 'Review guide | DearPaint', 'Chrome Web Store reviewer instructions.', reviewGuide, false),
-          {headers: {...headers, 'Content-Type': 'text/html; charset=utf-8',
-            'Cache-Control': 'private, no-store, no-transform', 'X-Robots-Tag': 'noindex, nofollow, nosnippet'}});
-      }
+    if (path === '/for-reviewers') {
+      return new Response(request.method === 'HEAD' ? null :
+        html(path, 'Review guide | DearPaint', 'Chrome Web Store reviewer instructions.', reviewGuide, false),
+        {headers: {...headers, 'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'private, no-store, no-transform', 'X-Robots-Tag': 'noindex, nofollow, nosnippet'}});
     }
     const page = pages.get(path);
     const content = page ? html(path, ...page) : html('', 'Page not found | DearPaint', 'Return to DearPaint.', '<section class="policy"><h1>Page not found.</h1><p><a href="/">Return to DearPaint</a></p></section>', false);

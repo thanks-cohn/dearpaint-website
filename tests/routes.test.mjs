@@ -54,13 +54,13 @@ test('legacy route, trailing slashes, HTTPS and safe missing pages', async () =>
 
 test('review instructions stay out of public navigation and guessed routes', async () => {
   for (const path of ['/', '/support', '/privacy', '/terms'])
-    assert.doesNotMatch(await (await fetchPage(path)).text(), /\/review\/|review guide/i);
+    assert.doesNotMatch(await (await fetchPage(path)).text(), /\/review\/|for-reviewers|review guide/i);
   for (const path of ['/review', '/review/' + '0'.repeat(32)])
     assert.equal((await fetchPage(path)).status, 404);
 });
 
-test('review link explains safe reload and prevents indexing', {skip: !process.env.REVIEW_PATH}, async () => {
-  const r = await fetchPage(process.env.REVIEW_PATH);
+test('review link explains safe reload and prevents indexing', async () => {
+  const r = await fetchPage('/for-reviewers');
   assert.equal(r.status, 200);
   assert.match(r.headers.get('x-robots-tag'), /noindex/);
   assert.match(r.headers.get('cache-control'), /no-store/);
@@ -68,5 +68,5 @@ test('review link explains safe reload and prevents indexing', {skip: !process.e
   assert.match(body, /protect unsaved artwork/);
   assert.match(body, /Refresh the DearPaint editor tab/);
   assert.match(body, /Restore purchase/);
-  assert.ok(!body.includes(process.env.REVIEW_PATH));
+  assert.ok(!body.includes('/for-reviewers'));
 });
