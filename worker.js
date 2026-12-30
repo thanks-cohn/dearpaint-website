@@ -135,6 +135,19 @@ const terms = `
 <p>Local editing and licensing have distinct dependencies. Internet access is required for optional online licensing activities, and provider outages can delay confirmation or refresh. See the <a href="/privacy">Privacy Policy</a> for data handling, and <a href="/support">Support</a> for troubleshooting. Save your work before restarting, updating or reinstalling.</p>
 </article>`;
 
+// Keep the unlisted link out of source control. Only public-safe instructions belong here.
+const reviewDigest = "d6991ea657edfaf00cd30f4f27c6a12abd57f16bd643f15cc26395400c4978a4";
+const reviewGuide = `
+<article class="policy"><h1>DearPaint+ review guide</h1>
+<p class="lead">Chrome Web Store reviewers can test premium tools without paying. Use the recovery code in the private Chrome Web Store test instructions.</p>
+<h2>1. Restore access online</h2>
+<p>In a fresh Chrome profile, open DearPaint from the extension toolbar. Choose <strong>Restore purchase</strong> in the editor, enter the reviewer code and select <strong>Restore</strong>. Wait for the activation confirmation.</p>
+<h2>2. Save your work and refresh the editor</h2>
+<p><strong>Refresh the DearPaint editor tab to see the premium tools.</strong> To protect unsaved artwork, DearPaint leaves your current project open after activation. Save your project first, then press <strong>Ctrl+R</strong> or <strong>Command+R</strong> on Mac in the editor tab.</p>
+<p>To keep working without reloading your project, click the DearPaint toolbar icon to open a new editor tab. Refreshing this guide has no effect on the editor.</p>
+<h2>3. Check the tools</h2>
+<p>Look for <strong>Lasso, Clone and Heal</strong> in the refreshed or new editor. Check <strong>Manage license</strong> to confirm access. If you need help, <a href="/support">contact support</a> without sharing the recovery code.</p></article>`;
+
 const support = `
 <article class="policy"><h1>Support</h1><p class="lead">Get started, keep your work safe and recover DearPaint+ access.</p>
 <h2 id="install">Install and open DearPaint</h2>
@@ -193,6 +206,16 @@ export default {
     if (assets.has(path)) return new Response(request.method === 'HEAD' ? null : assets.get(path), {
       headers: {...headers, 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400, no-transform'},
     });
+    if (/^\/review\/[a-f0-9]{32}$/.test(path)) {
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(path));
+      const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+      if (digest === reviewDigest) {
+        return new Response(request.method === 'HEAD' ? null :
+          html(path, 'Review guide | DearPaint', 'Chrome Web Store reviewer instructions.', reviewGuide, false),
+          {headers: {...headers, 'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'private, no-store, no-transform', 'X-Robots-Tag': 'noindex, nofollow, nosnippet'}});
+      }
+    }
     const page = pages.get(path);
     const content = page ? html(path, ...page) : html('', 'Page not found | DearPaint', 'Return to DearPaint.', '<section class="policy"><h1>Page not found.</h1><p><a href="/">Return to DearPaint</a></p></section>', false);
     return new Response(request.method === 'HEAD' ? null : content, {status: page ? 200 : 404,
