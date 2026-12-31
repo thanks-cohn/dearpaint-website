@@ -13,7 +13,7 @@ const assert = require('node:assert/strict');
    for (const path of ['/', '/plus', '/privacy','/terms','/support','/for-reviewers']) {
     const response=await page.goto(site+path); assert.equal(response.status(),200);
     await page.locator('footer').scrollIntoViewIfNeeded();
-    await page.waitForFunction(()=>Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0));
+    await page.waitForFunction(()=>Array.from(document.images).every(i=>{i.loading="eager";return i.complete&&i.naturalWidth>0}));
     assert.equal(await page.locator('h1').count(),1);
     const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth, viewport:innerWidth}));
     assert.ok(size.scroll<=size.viewport, width+' '+path+' overflow: '+JSON.stringify(size));
@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex');
      assert.match(await page.locator('main').innerText(),/Cancel checkout and restore/);
     } else assert.equal(await page.locator('footer a[aria-current=page]').getAttribute('href'),path);
-    if(path==='/') assert.equal(await page.locator('img').count(),4);
+    if(path==='/') assert.equal(await page.locator('img').count(),5);
     if (process.env.SCREENSHOT_DIR) await page.screenshot({path:process.env.SCREENSHOT_DIR+'/'+width+(path==='/'?'-home':path.replace('/','-'))+'.png',fullPage:true});
    }
    await page.locator('footer').getByRole('link',{name:'Privacy Policy'}).click();
@@ -32,8 +32,8 @@ const assert = require('node:assert/strict');
    await page.locator('footer').getByRole('link',{name:'Terms of Service'}).click();
    assert.equal(new URL(page.url()).pathname,'/terms');
    await page.locator('footer').getByRole('link',{name:'Home'}).click();
-   await page.getByRole('link',{name:'Get started'}).click();
-   assert.equal(new URL(page.url()).hash,'#welcome');
+   await page.getByRole('link',{name:'How it works'}).click();
+   assert.equal(new URL(page.url()).hash,'#how');
    await page.getByRole('link',{name:'Explore DearPaint+'}).click();
    assert.equal(new URL(page.url()).pathname,'/plus');
    assert.deepEqual(errors,[]); assert.deepEqual(foreign,[]);

@@ -31,7 +31,7 @@ test('welcome and indistinguishable checkout returns; no state or secrets accept
   const plus = await (await fetchPage('/plus')).text();
   assert.doesNotMatch(plus, /href="[^"]*stripe/i);
   for (const text of ['Lasso','Clone','Heal','Batch conversion','one-time purchase','/terms','/support#licensing','Only verified payment activates DearPaint+', 'Check license', 'cancelled', 'free']) assert.ok(plus.includes(text),text);
-  assert.ok(plus.indexOf('$2.99') > plus.indexOf('Batch conversion'));
+  assert.ok(plus.indexOf('$2.99', plus.indexOf('<main')) > plus.indexOf('Batch conversion'));
 });
 test('privacy, terms and support disclose actual practices', async () => {
   const privacy = await (await fetchPage('/privacy')).text();
@@ -71,8 +71,8 @@ test('review link explains safe reload and prevents indexing', async () => {
   assert.match(r.headers.get('cache-control'), /no-store/);
   const body = await r.text();
   for (const phrase of ['Closing Stripe leaves the purchase unfinished', 'same active session',
-    'Cancel checkout and restore', 'Keep checkout', 'Checkout cancelled.', 'Earlier builds',
-    'before starting another purchase', 'Lasso, Clone and Heal', 'Check license'])
+    'Cancel checkout and restore', 'Keep checkout', 'Checkout cancelled.', 'DearPaint 0.4.3',
+    'before starting another purchase', 'Lasso and Clone are available for free', 'Check license'])
     assert.ok(body.includes(phrase), phrase);
   assert.match(body, /name="robots" content="noindex"/);
   assert.match(body, /Resume checkout/);
@@ -98,11 +98,11 @@ test('local Finger Paint wordmark and plain tab titles', async () => {
   assert.match(await (await fetchPage('/assets/finger-paint-OFL.txt')).text(), /SIL OPEN FONT LICENSE/i);
 });
 
-test('Plus showcases ten tools before pricing and keeps the original fishing artwork', async () => {
+test('Plus showcases eleven features before pricing and keeps the original fishing artwork', async () => {
   const html = await (await fetchPage('/plus')).text();
   const section = html.split('<section id="tools"')[1].split('</section>')[0];
-  assert.equal(section.match(/<h2>/g).length, 10);
-  for (const name of ["Precision selections","Color replacement","Clone and Heal","Object removal","Levels and Curves","Layer masks","Adjustment layers","Layer styles","Alignment and spacing","Batch conversion"]) assert.ok(section.includes(name),name);
+  assert.equal(section.match(/<h2>/g).length, 11);
+  for (const name of ["Sticker finishes","Lettering","Photo finishing","Live comparison","Layer styles","Heal and Remove","Levels and tonal Curves","Editable adjustment layers","Creative effects","Radial patterns","Batch conversion"]) assert.ok(section.includes(name),name);
   assert.match(html, /<figure class="catch"><img src="\/assets\/export.webp"[^>]+>\s*<\/figure>/);
 });
 
@@ -111,6 +111,7 @@ test('Homepage ends with six free feature cards, separate from Plus', async () =
   const block = home.split('<h2 id="free-title">Forever Free</h2>')[1].split('</section>')[0];
   assert.equal(block.match(/<article /g).length, 6);
   assert.equal(new Set(block.match(/<li>[^<]+<\/li>/g)).size, 36);
-  assert.doesNotMatch(block, /Lasso|Magic Wand|Color replacement|Clone|Heal|Object removal|Curves|Layer masks|Adjustment layers|Layer styles|Alignment and spacing|Batch|watermark/i);
-  assert.ok(!(await (await fetchPage('/plus')).text()).includes('Forever Free'));
+  assert.doesNotMatch(block, /Heal|Remove|tonal Curves|Adjustment layers|Layer styles|Batch/i);
+  for (const tool of ["Lasso","Magic Wand","Clone","align and distribute","masks","Bézier"]) assert.ok(block.includes(tool));
+  assert.ok((await (await fetchPage('/plus')).text()).includes('Forever Free'));
 });
