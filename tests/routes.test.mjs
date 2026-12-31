@@ -65,7 +65,11 @@ test('review link explains safe reload and prevents indexing', async () => {
   assert.match(r.headers.get('x-robots-tag'), /noindex/);
   assert.match(r.headers.get('cache-control'), /no-store/);
   const body = await r.text();
-  assert.match(body, /Choose Restore purchase before opening checkout/);
+  for (const phrase of ['Closing Stripe leaves the purchase unfinished', 'same active session',
+    'Cancel checkout and restore', 'Keep checkout', 'Checkout cancelled.', 'Earlier builds',
+    'before starting another purchase', 'Lasso, Clone and Heal', 'Check license'])
+    assert.ok(body.includes(phrase), phrase);
+  assert.match(body, /name="robots" content="noindex"/);
   assert.match(body, /Resume checkout/);
   assert.match(body, /Advanced support → Show installation ID → Copy/);
   assert.doesNotMatch(body, /[a-zA-Z0-9_-]{43}/);

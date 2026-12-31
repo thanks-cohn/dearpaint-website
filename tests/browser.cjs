@@ -10,7 +10,7 @@ const assert = require('node:assert/strict');
    page.on('pageerror', e=>errors.push(e.message));
    page.on('requestfailed', r=>errors.push(r.url()+' '+r.failure()?.errorText));
    page.on('request', r=>{if(!r.url().startsWith(site + '/')) foreign.push(r.url())});
-   for (const path of ['/', '/privacy','/terms','/support']) {
+   for (const path of ['/', '/privacy','/terms','/support','/for-reviewers']) {
     const response=await page.goto(site+path); assert.equal(response.status(),200);
     await page.locator('footer').scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0));
@@ -18,7 +18,12 @@ const assert = require('node:assert/strict');
     const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth, viewport:innerWidth}));
     assert.ok(size.scroll<=size.viewport, width+' '+path+' overflow: '+JSON.stringify(size));
     assert.equal(await page.locator('footer a').count(),4);
-    assert.equal(await page.locator('footer a[aria-current=page]').getAttribute('href'),path);
+    assert.equal(await page.locator('a[href="/for-reviewers"]').count(),0);
+    if(path==='/for-reviewers'){
+     assert.match(response.headers()['x-robots-tag'],/noindex/);
+     assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex');
+     assert.match(await page.locator('main').innerText(),/Cancel checkout and restore/);
+    } else assert.equal(await page.locator('footer a[aria-current=page]').getAttribute('href'),path);
     if(path==='/') assert.equal(await page.locator('img').count(),4);
     if (process.env.SCREENSHOT_DIR) await page.screenshot({path:process.env.SCREENSHOT_DIR+'/'+width+(path==='/'?'-home':path.replace('/','-'))+'.png',fullPage:true});
    }
@@ -32,7 +37,7 @@ const assert = require('node:assert/strict');
    await page.getByRole('link',{name:'Explore DearPaint+'}).click();
    assert.equal(new URL(page.url()).hash,'#plus');
    assert.deepEqual(errors,[]); assert.deepEqual(foreign,[]);
-   console.log('PASS', width, 'px: all 4 routes, images, overflow, footer links, anchors, no external requests or errors');
+   console.log('PASS', width, 'px: all 5 routes, images, overflow, footer links, anchors, no external requests or errors');
    await page.close();
   }
  } finally {await browser.close();}

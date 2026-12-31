@@ -138,16 +138,17 @@ const terms = `
 const reviewGuide = `
 <article class="policy"><h1>DearPaint+ review guide</h1>
 <p class="lead">Chrome Web Store reviewers can test premium tools without paying. Use the recovery code in the private Chrome Web Store test instructions.</p>
-<p><strong>Choose Restore purchase before opening checkout.</strong> Please do not pay. If you want to inspect Stripe Checkout, use a separate Chrome profile.</p>
 <h2>1. Restore access online</h2>
-<p>In a fresh Chrome profile, open DearPaint from the extension toolbar. Choose <strong>Restore purchase</strong> in the editor, enter the reviewer code and select <strong>Restore</strong>. Wait for the activation confirmation.</p>
-<h3>Important: restore before starting Checkout</h3>
-<p>Do not select <strong>DearPaint+ $2.99</strong> before restoring the supplied reviewer license. If you open Stripe Checkout without completing payment, the installation may retain a pending purchase and show <strong>Resume checkout</strong>. While that purchase is pending, restoring a different license can be blocked. This safeguard is intended to prevent conflicting purchase and restoration flows and accidental duplicate purchases.</p>
-<p>If this happens, do not pay to continue the review. Contact <a href="/support">support</a> for help clearing the unpaid checkout. Once the pending state is cleared, restore the supplied reviewer code and follow the refresh instructions below.</p>
-<p>To contact support, choose <strong>Restore purchase → Advanced support → Show installation ID → Copy</strong>. Send only that profile’s installation ID privately to <a href="mailto:developer@tinker.services">developer@tinker.services</a>. Keep your recovery code private.</p>
+<p>Open DearPaint from the Chrome toolbar. Choose <strong>Restore purchase</strong>, paste the private reviewer code and select <strong>Restore</strong>. Wait for activation. Please do not pay for the optional $2.99 one-time purchase.</p>
+<h3>Already opened Stripe Checkout?</h3>
+<p>Closing Stripe leaves the purchase unfinished. <strong>Resume checkout</strong> reopens the same active session. The submission build shows <strong>Cancel checkout</strong> beside it. Earlier builds without this button do not support manual cancellation.</p>
+<ul><li><strong>Restore in one step.</strong> Enter the code directly in <strong>Restore purchase</strong>, select <strong>Restore</strong> and confirm <strong>Cancel checkout and restore</strong>. DearPaint ends the unpaid session before trying the code. If the code is rejected, correct it and retry. Choose <strong>Keep checkout</strong> to leave the session open.</li>
+<li><strong>Cancel first.</strong> Select <strong>Cancel checkout</strong> and confirm. Wait for <strong>Checkout cancelled.</strong> Then use <strong>Restore purchase</strong>. Always wait for cancellation confirmation before starting another purchase.</li></ul>
+<p>DearPaint checks payment status to prevent a conflicting purchase or restoration. If payment completed, DearPaint preserves it. If the outcome is uncertain, use <strong>Check license</strong> and wait before retrying.</p>
+<p>For help, choose <strong>Restore purchase → Advanced support → Show installation ID → Copy</strong>. Send only the installation ID privately to <a href="mailto:developer@tinker.services">developer@tinker.services</a>. Keep your recovery code private.</p>
 <h2>2. Save your work and refresh the editor</h2>
 <p><strong>Refresh the DearPaint editor tab to see the premium tools.</strong> To protect unsaved artwork, DearPaint leaves your current project open after activation. Save your project first, then press <strong>Ctrl+R</strong> or <strong>Command+R</strong> on Mac in the editor tab.</p>
-<p>To keep working without reloading your project, click the DearPaint toolbar icon to open a new editor tab. Refreshing this guide has no effect on the editor.</p>
+<p>Alternatively, save your work and click the DearPaint toolbar icon to open a new editor tab. Refreshing this guide has no effect on the editor.</p>
 <h2>3. Check the tools</h2>
 <p>Look for <strong>Lasso, Clone and Heal</strong> in the refreshed or new editor. Check <strong>Manage license</strong> to confirm access. If you need help, <a href="/support">contact support</a> without sharing the recovery code.</p></article>`;
 
