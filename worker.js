@@ -65,27 +65,25 @@ const nav = (path, cls, footer = false) => '<nav class="' + cls + '" aria-label=
     (footer && url === '/privacy' ? 'Privacy Policy' : footer && url === '/terms' ? 'Terms of Service' : label) + '</a>').join('') + '</nav>';
 
 const features = [
-  ['draw', 'Draw freely', 'A browser-based drawing and image editor.'],
-  ['layers', 'Layer It Up!', 'Build your masterpiece with editable layers. Resize, rotate, flip and rearrange each piece independently.'],
-  ['export', 'Keep creating', 'Export your work as PNG, JPEG or WebP.'],
+  ['draw', 'Draw freely', 'Sketch from scratch or draw over a photo. Add text to finish the piece.'],
+  ['layers', 'Build in layers', 'Build your masterpiece with editable layers. Resize, rotate, flip and rearrange each piece independently.'],
+  ['export', 'Save and share', 'Save an editable project for later or export a PNG, JPEG or WebP.'],
 ];
 const homepage = `
 <section class="hero"><div><span class="kicker">DearPaint · Chrome extension</span><h1>Make a little masterpiece.</h1>
-<p class="lead">Draw, edit and experiment in your browser. A familiar canvas for your next idea.</p><p>Free local editing. Optional DearPaint+ upgrade for $2.99 USD, paid once.</p>
+<p class="lead">Sketch, layer photos and add text in a Chrome tab. Edit for free, even offline. Your artwork stays on your device.</p>
 <a class="btn" href="#welcome">Get started</a><a class="btn alt" href="#plus">Explore DearPaint+</a></div>
 <div class="art"><img src="/assets/hero.webp" width="940" height="1000" alt="DearPaint original mascot artwork" decoding="async"></div></section>
-<div class="section-label kicker">Made for your workflow</div>
+<div class="section-label kicker">From first sketch to final image</div>
 <section class="features" aria-label="Editor features">${features.map(([name, title, detail], i) =>
   '<article><img class="step-art" loading="lazy" decoding="async" alt="" src="/assets/' + name + '.webp"><span class="kicker">0' +
   (i + 1) + '</span><h3>' + title + '</h3><p>' + detail + '</p></article>').join('')}</section>
 <section class="panel" id="welcome"><h2>Welcome to DearPaint.</h2>
 <p>If you just installed DearPaint, pin it from Chrome’s Extensions menu, then click its icon to open a new editor tab. Choose Screen Glow or Floppy Days, and save your work before closing a tab.</p>
-<p>Free editing, layers and exports are processed locally on your device. No account or license request is needed for idle free editing. DearPaint opens this homepage once on first installation.</p>
 <p><a href="/support#install">Installation and editing help</a> · <a href="/privacy">How DearPaint handles data</a></p></section>
-<section class="panel" id="plus"><span class="kicker">DearPaint+</span><h2>$2.99 USD · one-time purchase</h2>
-<p>DearPaint+ adds tools including lasso selection, clone, heal and batch conversion. Free editing and export stay available. There is no subscription or automatic renewal.</p>
-<p>Choose <strong>DearPaint+ $2.99</strong> in the editor to open Stripe Checkout. Tinker and Company is the seller. Confirm the total and enter an email you can access for your recovery code. One license supports up to three installations. Online verification is required for activation and periodic refresh. Purchases are non-refundable except where required by applicable law.</p>
-<h3>Returning from Checkout?</h3><p>Return to the editor and choose <strong>Restore purchase</strong> or <strong>Manage license</strong>, then <strong>Check license</strong>. Payment confirmation can take time. If you cancelled, you can keep editing for free; you may resume your pending checkout from the editor. This page does not confirm payment or activate a license. Only verified payment activates DearPaint+.</p>
+<section class="panel" id="plus"><span class="kicker">DearPaint+</span><h2>Fine-tune the details.</h2>
+<p>Select with Lasso, retouch with Clone and Heal, or convert images in batches. Add DearPaint+ in the editor for a <strong>$2.99 one-time purchase</strong> (USD). No subscription.</p>
+<p><strong>Returning from Checkout?</strong> In the editor, open Restore purchase or Manage license and choose <strong>Check license</strong>. Only verified payment activates DearPaint+. If you cancelled, you can keep editing for free.</p>
 <p><a href="/support#licensing">License and recovery help</a> · <a href="/terms">Purchase conditions</a></p></section>`;
 
 const privacy = `

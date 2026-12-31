@@ -26,7 +26,9 @@ test('welcome and indistinguishable checkout returns; no state or secrets accept
   for (const query of ['?session_id=private-fixture', '?status=success', '?status=cancel', '?recovery=private-fixture']) {
     assert.equal(await (await fetchPage('/' + query)).text(), base);
   }
-  for (const text of ['Welcome to DearPaint.', '$2.99 USD','one-time purchase','Tinker and Company','non-refundable except where required by applicable law', 'Only verified payment activates DearPaint+', 'Check license', 'cancelled', 'free']) assert.ok(base.includes(text));
+  assert.ok(base.indexOf('$2.99') > base.indexOf('id="plus"'));
+  assert.doesNotMatch(base, />Purchase DearPaint\+<|href="[^"]*stripe/i);
+  for (const text of ['Welcome to DearPaint.', '$2.99 one-time purchase','/terms','/support#licensing', 'Only verified payment activates DearPaint+', 'Check license', 'cancelled', 'free']) assert.ok(base.includes(text));
 });
 test('privacy, terms and support disclose actual practices', async () => {
   const privacy = await (await fetchPage('/privacy')).text();
