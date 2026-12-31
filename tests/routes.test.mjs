@@ -83,3 +83,17 @@ test('review link explains safe reload and prevents indexing', async () => {
   assert.match(body, /Restore purchase/);
   assert.ok(!body.includes('/for-reviewers'));
 });
+
+test('local Finger Paint wordmark and plain tab titles', async () => {
+  for (const path of ['/', '/plus', '/privacy', '/terms', '/support', '/for-reviewers']) {
+    const html = await (await fetchPage(path)).text();
+    assert.match(html, /<title>[^<\u2014]+<\/title>/);
+    const logo = html.match(/<a class="brand"[^>]*>(.*?)<\/a>/)[1];
+    assert.equal(logo.replace(/<[^>]+>/g,''), 'DearPaint');
+    assert.equal(logo.match(/<span>/g).length, 9);
+  }
+  const font = await fetchPage('/assets/finger-paint.ttf');
+  assert.equal(font.headers.get('content-type'), 'font/ttf');
+  assert.equal((await font.arrayBuffer()).byteLength, 6224);
+  assert.match(await (await fetchPage('/assets/finger-paint-OFL.txt')).text(), /SIL OPEN FONT LICENSE/i);
+});
