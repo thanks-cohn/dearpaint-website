@@ -164,7 +164,7 @@ const homepage = `
 <p><a href="/plus#checkout">Returning from checkout? Check your license</a></p>
 <section class="forever" aria-labelledby="free-title">
 <span class="kicker">Included with DearPaint · No paywall for drawing</span>
-<h2 id="free-title">Forever Free</h2>
+<h2 id="free-title">Free For All!</h2>
 <p>Sketch a character, bend its outlines, fill in the colors, add lettering, save your layers and export a finished image. No account, payment, watermark or subscription required for everyday drawing.</p>
 <div class="free-grid">
 <article style="--paint:#dc6347"><h3>Drawing &amp; curves</h3><ul><li>Brush, Pencil and Eraser</li><li>Draw straight lines and editable Bézier curves</li><li>Adjust curve handles and close paths</li><li>Choose path strokes and fills</li><li>Draw geometric and decorative shapes</li><li>Undo and redo your drawing</li></ul></article>
@@ -200,7 +200,7 @@ const plus = `
 <div><span class="kicker">11 &nbsp; / &nbsp; Batch Studio</span><h2>Batch conversion</h2><p>Resize, convert and export multiple local images, apply compatible batch operations and reuse a saved recipe. Keep your original files and export copies.</p></div>
 </section>
 <section class="panel" id="compare"><h2>Free or Plus?</h2>
-<p><strong>Forever Free</strong> includes drawing, Bézier paths, Lasso, Magic Wand, Clone, color replacement, layer masks, alignment, editable projects and watermark-free PNG, JPEG and WebP exports. <a href="/#free-title">Browse free tools</a>.</p>
+<p><strong>Free For All!</strong> The free editor includes drawing, Bézier paths, Lasso, Magic Wand, Clone, color replacement, layer masks, alignment, editable projects and watermark-free PNG, JPEG and WebP exports. <a href="/#free-title">Browse free tools</a>.</p>
 <p><strong>DearPaint+</strong> adds applying and saving looks, Heal and Remove, tonal Curves, adjustment layers, creative effects and batch processing.</p></section>
 <section id="upgrade" class="upgrade"><img loading="lazy" width="1000" height="1000" src="/assets/layers.webp" alt=""><div>
 <span class="kicker">DearPaint+ &nbsp; / &nbsp; Up to three installations</span>

@@ -108,10 +108,10 @@ test('Plus showcases eleven features before pricing and keeps the original fishi
 
 test('Homepage ends with six free feature cards, separate from Plus', async () => {
   const home = await (await fetchPage('/')).text();
-  const block = home.split('<h2 id="free-title">Forever Free</h2>')[1].split('</section>')[0];
+  const block = home.split('<h2 id="free-title">Free For All!</h2>')[1].split('</section>')[0];
   assert.equal(block.match(/<article /g).length, 6);
   assert.equal(new Set(block.match(/<li>[^<]+<\/li>/g)).size, 36);
   assert.doesNotMatch(block, /Heal|Remove|tonal Curves|Adjustment layers|Layer styles|Batch/i);
   for (const tool of ["Lasso","Magic Wand","Clone","align and distribute","masks","Bézier"]) assert.ok(block.includes(tool));
-  assert.ok((await (await fetchPage('/plus')).text()).includes('Forever Free'));
+  assert.ok((await (await fetchPage('/plus')).text()).includes('Free For All!'));
 });
