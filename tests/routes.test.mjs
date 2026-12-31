@@ -5,7 +5,7 @@ import { worker } from './load-worker.mjs';
 const site = 'https://dearpaint.online';
 const fetchPage = (path, options) => worker.fetch(new Request(site + path, options));
 
-for (const path of ['/', '/privacy', '/terms', '/support']) test('route and common navigation: ' + path, async () => {
+for (const path of ['/', '/plus', '/privacy', '/terms', '/support']) test('route and common navigation: ' + path, async () => {
   const r = await fetchPage(path); assert.equal(r.status, 200);
   assert.equal(r.headers.get('content-type'), 'text/html; charset=utf-8');
   assert.match(r.headers.get('content-security-policy'), /default-src 'none'; img-src 'self'/);
@@ -15,7 +15,7 @@ for (const path of ['/', '/privacy', '/terms', '/support']) test('route and comm
   const body = await r.text();
   assert.match(body, /name="viewport"/);
   assert.match(body, /<footer>/);
-  for (const link of ['/', '/privacy', '/terms', '/support']) assert.ok(body.includes('href="' + link + '"'));
+  for (const link of ['/', '/plus', '/privacy', '/terms', '/support']) assert.ok(body.includes('href="' + link + '"'));
   assert.ok(body.includes('rel="canonical" href="' + site + path + '"'));
   assert.doesNotMatch(body, /ReDown|Chutey|Tinker Software|raw\.githubusercontent|cloudflareinsights|<script|\blifetime\b|coming soon|purchases are closed|checkout\.stripe\.com/i);
   const head = await fetchPage(path, {method: 'HEAD'});
@@ -26,9 +26,12 @@ test('welcome and indistinguishable checkout returns; no state or secrets accept
   for (const query of ['?session_id=private-fixture', '?status=success', '?status=cancel', '?recovery=private-fixture']) {
     assert.equal(await (await fetchPage('/' + query)).text(), base);
   }
-  assert.ok(base.indexOf('$2.99') > base.indexOf('id="plus"'));
-  assert.doesNotMatch(base, />Purchase DearPaint\+<|href="[^"]*stripe/i);
-  for (const text of ['Welcome to DearPaint.', '$2.99 one-time purchase','/terms','/support#licensing', 'Only verified payment activates DearPaint+', 'Check license', 'cancelled', 'free']) assert.ok(base.includes(text));
+  assert.doesNotMatch(base, /\$2\.99|Stripe Checkout/);
+  assert.ok(base.includes('Welcome to DearPaint.') && base.includes('href="/plus"'));
+  const plus = await (await fetchPage('/plus')).text();
+  assert.doesNotMatch(plus, /href="[^"]*stripe/i);
+  for (const text of ['Lasso','Clone','Heal','Batch conversion','one-time purchase','/terms','/support#licensing','Only verified payment activates DearPaint+', 'Check license', 'cancelled', 'free']) assert.ok(plus.includes(text),text);
+  assert.ok(plus.indexOf('$2.99') > plus.indexOf('Batch conversion'));
 });
 test('privacy, terms and support disclose actual practices', async () => {
   const privacy = await (await fetchPage('/privacy')).text();

@@ -54,12 +54,26 @@ footer{border-top:1px solid #d9dbd3;padding:30px 0;margin-top:70px;display:flex;
 .footer-links{gap:16px;font-size:13px}
 .skip{position:absolute;top:-80px;left:5%;padding:12px;background:#fff;z-index:2}
 .skip:focus{top:8px}
+.studio,.upgrade,.bench{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:5%;padding:5% 0}
+.studio h1{font-size:clamp(50px,7vw,94px);max-width:10ch}
+.catch{margin:0;background-color:#bfe3da;background-image:radial-gradient(#61978b80 1px,transparent 1px);background-size:18px 18px;border-radius:24px;position:relative;aspect-ratio:1}
+.catch img,.catch svg{position:absolute;width:100%;height:100%;object-fit:contain}
+.catch img{inset:7%;width:86%;height:86%}
+.bench{align-items:start;gap:0 6%;padding-top:0}
+.bench>div{border-top:1px solid #99aa9e;padding:32px 0}
+.bench .kicker{color:#34685b}
+.bench h2,.upgrade h2{font-size:clamp(26px,3vw,42px);letter-spacing:-.05em;line-height:1.1;margin:12px 0}
+.bench p,.upgrade p{font-size:18px;max-width:48ch;margin-bottom:0}
+.upgrade{background:#f6d9a8;border-radius:24px;padding:5%;grid-template-columns:30% 1fr}
+.upgrade img{width:100%;height:auto}
+#checkout{padding-top:8px}
+@media(max-width:760px){.bench,.studio,.upgrade{grid-template-columns:1fr;gap:0}.studio{padding:40px 0}.catch{margin-top:24px}.upgrade{padding:24px}.upgrade img{width:44%;margin:0 auto 18px}.bench>div{padding:24px 0}.primary-nav{column-gap:12px}}
 @media(max-width:760px){header{align-items:flex-start;flex-direction:column}nav{gap:16px}.hero,.features{grid-template-columns:minmax(0,1fr)}.hero{gap:24px;padding:40px 0}.art{min-height:300px}.art img{height:280px}.policy{padding:35px 0 0}.panel{padding:22px}footer{margin-top:46px}}
 @media(max-width:380px){.hero h1{font-size:42px;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 `;
 
-const navItems = [['/', 'Home'], ['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/support', 'Support']];
+const navItems = [['/', 'Home'], ['/plus', 'DearPaint+'], ['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/support', 'Support']];
 const nav = (path, cls, footer = false) => '<nav class="' + cls + '" aria-label="' + (footer ? 'Footer' : 'Primary') + '">' +
   navItems.map(([url, label]) => '<a href="' + url + '"' + (path === url ? ' aria-current="page"' : '') + '>' +
     (footer && url === '/privacy' ? 'Privacy Policy' : footer && url === '/terms' ? 'Terms of Service' : label) + '</a>').join('') + '</nav>';
@@ -72,7 +86,7 @@ const features = [
 const homepage = `
 <section class="hero"><div><span class="kicker">DearPaint · Chrome extension</span><h1>Make a little masterpiece.</h1>
 <p class="lead">Sketch, layer photos and add text in a Chrome tab. Edit for free, even offline. Your artwork stays on your device.</p>
-<a class="btn" href="#welcome">Get started</a><a class="btn alt" href="#plus">Explore DearPaint+</a></div>
+<a class="btn" href="#welcome">Get started</a><a class="btn alt" href="/plus">Explore DearPaint+</a></div>
 <div class="art"><img src="/assets/hero.webp" width="940" height="1000" alt="DearPaint original mascot artwork" decoding="async"></div></section>
 <div class="section-label kicker">From first sketch to final image</div>
 <section class="features" aria-label="Editor features">${features.map(([name, title, detail], i) =>
@@ -81,9 +95,31 @@ const homepage = `
 <section class="panel" id="welcome"><h2>Welcome to DearPaint.</h2>
 <p>If you just installed DearPaint, pin it from Chrome’s Extensions menu, then click its icon to open a new editor tab. Choose Screen Glow or Floppy Days, and save your work before closing a tab.</p>
 <p><a href="/support#install">Installation and editing help</a> · <a href="/privacy">How DearPaint handles data</a></p></section>
-<section class="panel" id="plus"><span class="kicker">DearPaint+</span><h2>Fine-tune the details.</h2>
-<p>Select with Lasso, retouch with Clone and Heal, or convert images in batches. Add DearPaint+ in the editor for a <strong>$2.99 one-time purchase</strong> (USD). No subscription.</p>
-<p><strong>Returning from Checkout?</strong> In the editor, open Restore purchase or Manage license and choose <strong>Check license</strong>. Only verified payment activates DearPaint+. If you cancelled, you can keep editing for free.</p>
+<p><a href="/plus#checkout">Returning from checkout? Check your license</a></p>`;
+
+const plus = `
+<section class="studio">
+ <div><span class="kicker">DearPaint+ &nbsp; / &nbsp; The extra tools</span>
+ <h1>Keep the good bits.</h1>
+ <p class="lead">Trace a tricky outline, touch up an old photo or convert a whole folder’s worth of images. All in the editor you know, with your artwork on your device.</p>
+ <a class="btn" href="#tools">Meet the tools ↓</a> <a href="#upgrade">How to upgrade</a></div>
+ <figure class="catch"><img src="/assets/export.webp" alt="DearPaint’s ruler fishing for a catch" width="931" height="1000">
+ <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M63 116 Q6 77 63 35 Q112 -4 204 24 Q285 53 244 99 L201 108 L202 147 Q341 13 387 89 L376 325 Q414 397 254 390 Q112 396 54 347 Q-4 320 52 254 Z" fill="none" stroke="#244c43" stroke-width="2" stroke-dasharray="6 5"/><path d="M337 252l54 31-24 5 12 24-13 7-12-25-17 16Z" fill="white" stroke="#20241f" stroke-width="4"/></svg></figure>
+</section>
+<section id="tools" class="bench"><div><span class="kicker">01 &nbsp; / &nbsp; Lasso</span><h2>Follow the outline.</h2><p>Draw a selection around a flower, a face or the curve of a fishing rod. Leave the rest of the picture alone.</p></div>
+<div><span class="kicker">02 &nbsp; / &nbsp; Clone</span><h2>Borrow a little texture.</h2><p>Pick up a patch of clear sky and paint it over a stray wire. Or repeat a favorite detail elsewhere in the picture.</p></div>
+<div><span class="kicker">03 &nbsp; / &nbsp; Heal</span><h2>Clean up a scan.</h2><p>Touch up dust spots and small blemishes so the repair blends into the surrounding photo.</p></div>
+<div><span class="kicker">04 &nbsp; / &nbsp; Batch conversion</span><h2>Finish the whole set.</h2><p>Turn a set of images into the format you need in one go. Skip opening and exporting each file by hand.</p></div></section>
+<section id="upgrade" class="upgrade"><img loading="lazy" width="1000" height="1000" src="/assets/layers.webp" alt=""><div>
+<span class="kicker">DearPaint+ &nbsp; / &nbsp; Up to three installations</span>
+<h2>$2.99 USD · one-time purchase</h2>
+<p>No subscription or automatic renewal. Drawing, layers and exports stay free.</p>
+<p>Open the DearPaint extension and choose <strong>DearPaint+ $2.99</strong> in the editor. Confirm the total in Stripe Checkout and use an email you can access for your recovery code.</p>
+<p>Activation and periodic license checks require internet access.</p></div></section>
+<section id="checkout" class="policy"><h2>Returning from checkout?</h2>
+<p>In the editor, open <strong>Restore purchase</strong> or <strong>Manage license</strong> and choose <strong>Check license</strong>. Only verified payment activates DearPaint+. Confirmation can take a moment. Once activated, open a new editor tab or save your work before refreshing.</p>
+<p>Closed Stripe without paying? Choose <strong>Resume checkout</strong> to finish, or <strong>Cancel checkout</strong> and wait for confirmation. Once cancelled, you can keep editing for free or restore an existing purchase.</p>
+<p>Tinker and Company is the seller. Purchases are non-refundable except where required by applicable law.</p>
 <p><a href="/support#licensing">License and recovery help</a> · <a href="/terms">Purchase conditions</a></p></section>`;
 
 const privacy = `
@@ -172,6 +208,7 @@ const support = `
 <p>Never post recovery codes, private keys, card details, receipts containing personal information or artwork in public. Only share an installation ID if requested through a verified private support channel; it is available under <strong>Restore purchase → Advanced support → Show installation ID</strong>. See the <a href="/privacy">Privacy Policy</a> for data and rights information.</p></article>`;
 
 const pages = new Map([
+  ['/plus', ['DearPaint+ — Selection, retouching and batch conversion', 'Select by hand, retouch small details and convert groups of images locally in DearPaint.', plus]],
   ['/', ['DearPaint — Make a little masterpiece.', 'Draw, edit and export images locally with DearPaint.', homepage]],
   ['/privacy', ['Privacy Policy | DearPaint', 'How DearPaint handles local editing, website visits and optional licensing data.', privacy]],
   ['/terms', ['Terms of Service | DearPaint', 'DearPaint usage terms and optional purchase conditions.', terms]],
@@ -204,7 +241,7 @@ export default {
     const path = url.pathname;
     if (url.protocol === 'http:') return redirect(origin + path);
     if (path === '/dearpaint' || path === '/dearpaint/') return redirect(origin + '/');
-    if (['/privacy/', '/terms/', '/support/', '/for-reviewers/'].includes(path)) return redirect(origin + path.slice(0, -1));
+    if (['/plus/', '/privacy/', '/terms/', '/support/', '/for-reviewers/'].includes(path)) return redirect(origin + path.slice(0, -1));
     if (assets.has(path)) return new Response(request.method === 'HEAD' ? null : assets.get(path), {
       headers: {...headers, 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400, no-transform'},
     });
