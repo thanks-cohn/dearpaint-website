@@ -103,13 +103,13 @@ const nav = (path, cls, footer = false) => '<nav class="' + cls + '" aria-label=
     (footer && url === '/privacy' ? 'Privacy Policy' : footer && url === '/terms' ? 'Terms of Service' : label) + '</a>').join('') + '</nav>';
 
 const features = [
-  ['draw', 'Draw freely', 'Sketch from scratch or draw over a photo. Add text to finish the piece.'],
-  ['layers', 'Build in layers', 'Build your masterpiece with editable layers. Resize, rotate, flip and rearrange each piece independently.'],
-  ['export', 'Save and share', 'Save an editable project for later or export a PNG, JPEG or WebP.'],
+  ['draw', 'Draw freely', 'Sketch with Brush or Pencil, shape a line with Bézier handles, then color it with the Paint Bucket.'],
+  ['layers', 'Build in layers', 'Keep your ink, colors, text and photos editable. Arrange and revise each piece independently.'],
+  ['export', 'Save and share', 'Save an editable project and export PNG, JPEG or WebP at full resolution, without a watermark.'],
 ];
 const homepage = `
 <section class="hero"><div><span class="kicker">DearPaint · Chrome extension</span><h1>Make a little masterpiece.</h1>
-<p class="lead">Sketch, layer photos and add text in a Chrome tab. Edit for free, even offline. Your artwork stays on your device.</p>
+<p class="lead">Draw, bend curves, color your characters and arrange photos in a Chrome tab. Your essential creative tools are Forever Free, even offline. Your artwork stays on your device.</p>
 <a class="btn" href="#welcome">Get started</a><a class="btn alt" href="/plus">Explore DearPaint+</a></div>
 <div class="art"><img src="/assets/hero.webp" width="940" height="1000" alt="DearPaint original mascot artwork" decoding="async"></div></section>
 <div class="section-label kicker">From first sketch to final image</div>
@@ -117,49 +117,53 @@ const homepage = `
   '<article><img class="step-art" loading="lazy" decoding="async" alt="" src="/assets/' + name + '.webp"><span class="kicker">0' +
   (i + 1) + '</span><h3>' + title + '</h3><p>' + detail + '</p></article>').join('')}</section>
 <section class="panel" id="welcome"><h2>Welcome to DearPaint.</h2>
-<p>If you just installed DearPaint, pin it from Chrome’s Extensions menu, then click its icon to open a new editor tab. Choose Screen Glow or Floppy Days, and save your work before closing a tab.</p>
+<p>If you just installed DearPaint, pin it from Chrome’s Extensions menu, then click its icon to open a new editor tab. Choose Screen Glow or Floppy Days. Use <strong>Save Project</strong> to keep separate editable files before closing a tab.</p>
 <p><a href="/support#install">Installation and editing help</a> · <a href="/privacy">How DearPaint handles data</a></p></section>
 <p><a href="/plus#checkout">Returning from checkout? Check your license</a></p>
 <section class="forever" aria-labelledby="free-title">
-<span class="kicker">Included with DearPaint</span>
+<span class="kicker">Included with DearPaint · No paywall for drawing</span>
 <h2 id="free-title">Forever Free</h2>
-<p>Start with a blank canvas or a favorite photo. Draw, edit in layers and export your finished work on your device. No account, payment or subscription required.</p>
+<p>Sketch a character, bend its outlines, fill in the colors, add lettering, save your layers and export a finished image. No account, payment, watermark or subscription required for everyday drawing.</p>
 <div class="free-grid">
-<article style="--paint:#dc6347"><h3>Drawing tools</h3><ul><li>Sketch with a freehand brush</li><li>Adjust brush size and hardness</li><li>Erase parts of a drawing</li><li>Draw geometric shapes</li><li>Fill an area with color</li><li>Sample colors with the eyedropper</li></ul></article>
-<article style="--paint:#e6a02c"><h3>Everyday edits</h3><ul><li>Add text to an image</li><li>Select a rectangular area</li><li>Select the entire canvas</li><li>Copy a selection to the clipboard</li><li>Cut or delete selected content</li><li>Undo and redo edits</li></ul></article>
-<article style="--paint:#458d77"><h3>Image and canvas</h3><ul><li>Crop a photo</li><li>Resize the entire image</li><li>Change the canvas size</li><li>Rotate the document by 90° or 180°</li><li>Adjust brightness</li><li>Adjust contrast</li></ul></article>
-<article style="--paint:#537fb2"><h3>Editable layers</h3><ul><li>Create and name layers</li><li>Duplicate a layer</li><li>Resize one layer independently</li><li>Rotate an individual layer</li><li>Flip a layer horizontally or vertically</li><li>Reorder layers in the stack</li></ul></article>
-<article style="--paint:#9666aa"><h3>Workspace</h3><ul><li>Edit offline</li><li>Open separate projects in different tabs</li><li>Zoom in and out</li><li>Inspect an image at actual size</li><li>Fit the image to the window</li><li>Choose Screen Glow or Floppy Days</li></ul></article>
-<article style="--paint:#cd5973"><h3>Projects and export</h3><ul><li>Start with a blank canvas</li><li>Import an image from your device</li><li>Save an editable project</li><li>Reopen a saved project</li><li>Export a PNG or JPEG</li><li>Export a WebP image</li></ul></article>
-</div></section>`;
+<article style="--paint:#dc6347"><h3>Drawing &amp; curves</h3><ul><li>Brush, Pencil and Eraser</li><li>Draw straight lines and editable Bézier curves</li><li>Adjust curve handles and close paths</li><li>Choose path strokes and fills</li><li>Draw geometric and decorative shapes</li><li>Undo and redo your drawing</li></ul></article>
+<article style="--paint:#e6a02c"><h3>Color your artwork</h3><ul><li>Fill closed shapes with the Paint Bucket</li><li>Sample visible or reference-layer boundaries</li><li>Color on a separate layer beneath locked ink</li><li>Adjust fill tolerance and gap closing</li><li>Pick colors with the Eyedropper</li><li>Use basic gradients and color adjustments</li></ul></article>
+<article style="--paint:#458d77"><h3>Selections &amp; details</h3><ul><li>Rectangular selections, Lasso and Magic Wand</li><li>Copy, cut, paste, move or delete selections</li><li>Add and edit text with local fonts</li><li>Use basic outlines and shadows</li><li>Resize, rotate and flip artwork</li><li>Crop and adjust the canvas</li></ul></article>
+<article style="--paint:#537fb2"><h3>Editable layers</h3><ul><li>Create, rename and reorder layers</li><li>Duplicate and transform individual layers</li><li>Keep outlines above editable color layers</li><li>Use layer groups, visibility and locks</li><li>Work with masks and basic compositing</li><li>Save curves and layers in a project file</li></ul></article>
+<article style="--paint:#9666aa"><h3>Your workspace</h3><ul><li>Create and edit without an account</li><li>Draw offline after installation</li><li>Open projects in separate tabs</li><li>Zoom, pan and inspect at actual size</li><li>Choose Screen Glow or Floppy Days</li><li>Print or use manual Quick Save and Quick Load</li></ul></article>
+<article style="--paint:#cd5973"><h3>Projects &amp; export</h3><ul><li>Start with a blank canvas or local image</li><li>Save and reopen an editable project</li><li>Keep separate project files as backups</li><li>Export full-resolution PNG or JPEG</li><li>Export WebP, including transparent artwork where supported</li><li>No watermark or artificial paid export cap</li></ul></article>
+</div>
+<p style="margin:24px 0 0;font-size:15px">Quick Save uses a single local slot that another tab can overwrite. It is not automatic crash recovery. Save separate project files to keep your artwork safe.</p>
+</section>`;
 
 const plus = `
 <section class="studio">
- <div><span class="kicker">DearPaint+ &nbsp; / &nbsp; Editing toolkit</span>
- <h1>Advanced image editing.</h1>
- <p class="lead">Isolate subjects, retouch photographs and build layered compositions. DearPaint+ adds precise editing controls and batch processing to your existing editor. Your files stay on your device.</p>
- <a class="btn" href="#tools">Explore all 10 features ↓</a> <a href="#upgrade">How to upgrade</a></div>
- <figure class="catch"><img src="/assets/export.webp" alt="DearPaint’s ruler fishing for a catch" width="931" height="1000">
-</figure>
+ <div><span class="kicker">DearPaint+ &nbsp; / &nbsp; Creative finishing toolkit</span>
+ <h1>A little more magic for your masterpiece.</h1>
+ <p class="lead">Your drawing tools stay free. DearPaint+ adds reusable finishing looks, precise retouching, creative effects and batch processing. Preview a look on your own artwork before you decide. Your files stay on your device.</p>
+ <a class="btn" href="#tools">Explore DearPaint+ features ↓</a> <a href="#upgrade">How to upgrade</a></div>
+ <figure class="catch"><img src="/assets/export.webp" alt="DearPaint’s ruler fishing for a catch" width="931" height="1000"></figure>
 </section>
+<section class="panel" aria-label="Free and Plus distinction"><span class="kicker">Draw first · Finish your way</span><h2>Everything you need to draw is Forever Free.</h2><p>Brush, Pencil, lines and Bézier curves, Paint Bucket, selections, layers, editable projects and ordinary PNG, JPEG and WebP export stay free. Plus is for optional finishing effects and reusable workflows, not for unlocking your artwork. <a href="/#free-title">See all Forever Free features</a>.</p></section>
 <section id="tools" class="bench" aria-label="DearPaint+ features">
-<div><span class="kicker">01 &nbsp; / &nbsp; Selection</span><h2>Precision selections</h2><p>Trace a subject with Lasso, select similar pixels with Magic Wand or isolate a color range. Feather the edge for a softer cutout.</p></div>
-<div><span class="kicker">02 &nbsp; / &nbsp; Color</span><h2>Color replacement</h2><p>Change the color of a product or turn a solid background color into transparency for a reusable logo.</p></div>
-<div><span class="kicker">03 &nbsp; / &nbsp; Retouching</span><h2>Clone and Heal</h2><p>Sample a clean area with Clone to rebuild a missing texture. Use Heal to blend small repairs into a scanned photograph.</p></div>
-<div><span class="kicker">04 &nbsp; / &nbsp; Retouching</span><h2>Object removal</h2><p>Brush over a distracting detail with Remove to fill the area using surrounding image content.</p></div>
-<div><span class="kicker">05 &nbsp; / &nbsp; Tone</span><h2>Levels and Curves</h2><p>Read the histogram, set black and white points with Levels, then use Curves to lift shadows while preserving highlights.</p></div>
-<div><span class="kicker">06 &nbsp; / &nbsp; Compositing</span><h2>Layer masks</h2><p>Hide or reveal parts of a layer without erasing pixels. Refine the boundary between two photos as you blend them together.</p></div>
-<div><span class="kicker">07 &nbsp; / &nbsp; Color</span><h2>Adjustment layers</h2><p>Fine-tune exposure, color balance or saturation on a separate layer. Revisit the settings later or clip the correction to one layer.</p></div>
-<div><span class="kicker">08 &nbsp; / &nbsp; Design</span><h2>Layer styles</h2><p>Add a stroke, shadow, glow or gradient overlay. Copy the style to another layer to keep titles and graphics consistent.</p></div>
-<div><span class="kicker">09 &nbsp; / &nbsp; Layout</span><h2>Alignment and spacing</h2><p>Group related layers, align their edges or centers and distribute elements evenly across a layout.</p></div>
-<div><span class="kicker">10 &nbsp; / &nbsp; Batch Studio</span><h2>Batch conversion</h2><p>Resize a set of product photos, apply a text watermark and export them as WebP with the same quality settings.</p></div>
+<div><span class="kicker">01 &nbsp; / &nbsp; Sticker finishes</span><h2>Give your art a sticker-ready look</h2><p>Preview a white vinyl-style border and a soft shadow on your drawing. Adjust the look and apply it when you are happy. This is a finish, not automatic sticker-sheet packing.</p></div>
+<div><span class="kicker">02 &nbsp; / &nbsp; Lettering</span><h2>Neon and poster-style titles</h2><p>Give editable lettering a neon glow or a dimensional finish. Rework the words and reuse a saved style without rebuilding the whole title.</p></div>
+<div><span class="kicker">03 &nbsp; / &nbsp; Photo finishing</span><h2>A new mood for your photos</h2><p>Try warm film and other named color finishes, preview the change, then revisit an editable photo grade. Keep the original artwork intact until you apply.</p></div>
+<div><span class="kicker">04 &nbsp; / &nbsp; Live comparison</span><h2>See the difference first</h2><p>Use Try Plus to compare a preview on your own drawing, text or photo. Cancel without changing the original. Applying and saving paid looks requires DearPaint+.</p></div>
+<div><span class="kicker">05 &nbsp; / &nbsp; Layer styles</span><h2>Dress up every layer</h2><p>Combine advanced borders, shadows, glows and layered style effects. Copy or clear a paid look, and reuse a saved look on another project.</p></div>
+<div><span class="kicker">06 &nbsp; / &nbsp; Retouching</span><h2>Clone, Heal and Remove</h2><p>Rebuild texture with Clone, blend small repairs with Heal or remove an unwanted detail with local image-content filling. No cloud AI processing required.</p></div>
+<div><span class="kicker">07 &nbsp; / &nbsp; Color control</span><h2>Levels and tonal Curves</h2><p>Fine-tune an image using a histogram, Levels and tonal Curves. These photo adjustments are separate from the free Bézier drawing tool.</p></div>
+<div><span class="kicker">08 &nbsp; / &nbsp; Non-destructive edits</span><h2>Masks and adjustment layers</h2><p>Work with advanced layer-mask and adjustment-layer workflows, including exposure, saturation and other color refinements you can revisit.</p></div>
+<div><span class="kicker">09 &nbsp; / &nbsp; Creative effects</span><h2>Explore the effects gallery</h2><p>Experiment with searched and previewed raster effects, including mosaic, oil, pencil-sketch, vignette, grain, emboss and motion or lens blur. These are optional photo effects, not paywalled Pencil drawing.</p></div>
+<div><span class="kicker">10 &nbsp; / &nbsp; Illustration effects</span><h2>Radial patterns and repeats</h2><p>Explore radial drawing effects for decorative motifs and repeated designs. Basic horizontal and vertical mirrors remain free.</p></div>
+<div><span class="kicker">11 &nbsp; / &nbsp; Batch Studio</span><h2>Finish a whole folder</h2><p>Resize, convert and export multiple local images, apply compatible batch operations and reuse a saved recipe. Keep your original files and export copies.</p></div>
+<div><span class="kicker">12 &nbsp; / &nbsp; Compositions</span><h2>Arrange with precision</h2><p>Use additional composition controls for aligning, distributing and styling complex artwork. Everyday layer editing and basic alignment remain free.</p></div>
 </section>
 <section id="upgrade" class="upgrade"><img loading="lazy" width="1000" height="1000" src="/assets/layers.webp" alt=""><div>
 <span class="kicker">DearPaint+ &nbsp; / &nbsp; Up to three installations</span>
 <h2>$2.99 USD · one-time purchase</h2>
-<p>No subscription or automatic renewal. Drawing, layers and exports stay free.</p>
-<p>Open the DearPaint extension and choose <strong>DearPaint+ $2.99</strong> in the editor. Confirm the total in Stripe Checkout and use an email you can access for your recovery code.</p>
-<p>Activation and periodic license checks require internet access.</p></div></section>
+<p>No subscription or automatic renewal. Your free drawing tools, layered projects and standard exports remain yours to use.</p>
+<p>Open DearPaint and choose <strong>DearPaint+ $2.99</strong> or <strong>Try Plus</strong> in the editor. Confirm the total in Stripe Checkout, and use an email you can access for your recovery code. The free previews do not charge you.</p>
+<p>Applying paid looks, purchase, restoration and periodic license checks require a verified license; the licensing process needs internet access.</p></div></section>
 <section id="checkout" class="policy"><h2>Returning from checkout?</h2>
 <p>In the editor, open <strong>Restore purchase</strong> or <strong>Manage license</strong> and choose <strong>Check license</strong>. Only verified payment activates DearPaint+. Confirmation can take a moment. Once activated, open a new editor tab or save your work before refreshing.</p>
 <p>Closed Stripe without paying? Choose <strong>Resume checkout</strong> to finish, or <strong>Cancel checkout</strong> and wait for confirmation. Once cancelled, you can keep editing for free or restore an existing purchase.</p>
@@ -252,8 +256,8 @@ const support = `
 <p>Never post recovery codes, private keys, card details, receipts containing personal information or artwork in public. Only share an installation ID if requested through a verified private support channel; it is available under <strong>Restore purchase → Advanced support → Show installation ID</strong>. See the <a href="/privacy">Privacy Policy</a> for data and rights information.</p></article>`;
 
 const pages = new Map([
-  ['/plus', ['DearPaint+ | Advanced image editing', 'Select by hand, retouch small details and convert groups of images locally in DearPaint.', plus]],
-  ['/', ['DearPaint | Make a little masterpiece.', 'Draw, edit and export images locally with DearPaint.', homepage]],
+  ['/plus', ['DearPaint+ | Creative effects and finishing tools', 'Preview sticker borders, neon titles, photo finishes and creative effects. Unlock DearPaint+ for $2.99 once.', plus]],
+  ['/', ['DearPaint | Make a little masterpiece.', 'Draw with free Pencil and Bézier curves, color in layers and export your artwork offline without a watermark.', homepage]],
   ['/privacy', ['Privacy Policy | DearPaint', 'How DearPaint handles local editing, website visits and optional licensing data.', privacy]],
   ['/terms', ['Terms of Service | DearPaint', 'DearPaint usage terms and optional purchase conditions.', terms]],
   ['/support', ['Support | DearPaint', 'Installation, editing, licensing and recovery help for DearPaint.', support]],
