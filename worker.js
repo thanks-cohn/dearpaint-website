@@ -67,6 +67,18 @@ footer{border-top:1px solid #d9dbd3;padding:30px 0;margin-top:70px;display:flex;
 .footer-links{gap:16px;font-size:13px}
 .skip{position:absolute;top:-80px;left:5%;padding:12px;background:#fff;z-index:2}
 .skip:focus{top:8px}
+.forever{margin:clamp(40px,6vw,84px) 0 28px;padding:clamp(18px,3vw,42px);background:#e4f0e9;border-radius:24px;color:#173f35}
+.forever h2{font-size:clamp(36px,5vw,70px);letter-spacing:-.06em;line-height:1.1;margin:10px 0 16px}
+.forever p{max-width:60ch;font-size:clamp(17px,1.6vw,21px);margin-bottom:32px}
+.free-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.free-grid article{background:#fffefa;border-radius:15px;padding:clamp(16px,1.8vw,25px);color:#222c27}
+.free-grid h3{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:21px;line-height:1.2;letter-spacing:-.035em}
+.free-grid h3:before{content:"";width:15px;height:15px;border-radius:60% 40% 55% 45%;background:var(--paint);flex:none}
+.free-grid ul{list-style:none;padding:0;margin:0}
+.free-grid li{border-top:1px solid #e3e8e2;padding:10px 0 10px 21px;position:relative;font-size:15px;line-height:1.45}
+.free-grid li:before{content:"✓";position:absolute;left:0;color:#266353;font-weight:700}
+@media(max-width:1050px){.free-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:670px){.free-grid{grid-template-columns:1fr}}
 .studio,.upgrade,.bench{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:5%;padding:5% 0}
 .studio h1{font-size:clamp(40px,6vw,84px);max-width:12ch}
 .catch{margin:0;background-color:#bfe3da;background-image:radial-gradient(#61978b80 1px,transparent 1px);background-size:18px 18px;border-radius:24px;position:relative;aspect-ratio:1}
@@ -107,7 +119,19 @@ const homepage = `
 <section class="panel" id="welcome"><h2>Welcome to DearPaint.</h2>
 <p>If you just installed DearPaint, pin it from Chrome’s Extensions menu, then click its icon to open a new editor tab. Choose Screen Glow or Floppy Days, and save your work before closing a tab.</p>
 <p><a href="/support#install">Installation and editing help</a> · <a href="/privacy">How DearPaint handles data</a></p></section>
-<p><a href="/plus#checkout">Returning from checkout? Check your license</a></p>`;
+<p><a href="/plus#checkout">Returning from checkout? Check your license</a></p>
+<section class="forever" aria-labelledby="free-title">
+<span class="kicker">Included with DearPaint</span>
+<h2 id="free-title">Forever Free</h2>
+<p>Start with a blank canvas or a favorite photo. Draw, edit in layers and export your finished work on your device. No account, payment or subscription required.</p>
+<div class="free-grid">
+<article style="--paint:#dc6347"><h3>Drawing tools</h3><ul><li>Sketch with a freehand brush</li><li>Adjust brush size and hardness</li><li>Erase parts of a drawing</li><li>Draw geometric shapes</li><li>Fill an area with color</li><li>Sample colors with the eyedropper</li></ul></article>
+<article style="--paint:#e6a02c"><h3>Everyday edits</h3><ul><li>Add text to an image</li><li>Select a rectangular area</li><li>Select the entire canvas</li><li>Copy a selection to the clipboard</li><li>Cut or delete selected content</li><li>Undo and redo edits</li></ul></article>
+<article style="--paint:#458d77"><h3>Image and canvas</h3><ul><li>Crop a photo</li><li>Resize the entire image</li><li>Change the canvas size</li><li>Rotate the document by 90° or 180°</li><li>Adjust brightness</li><li>Adjust contrast</li></ul></article>
+<article style="--paint:#537fb2"><h3>Editable layers</h3><ul><li>Create and name layers</li><li>Duplicate a layer</li><li>Resize one layer independently</li><li>Rotate an individual layer</li><li>Flip a layer horizontally or vertically</li><li>Reorder layers in the stack</li></ul></article>
+<article style="--paint:#9666aa"><h3>Workspace</h3><ul><li>Edit offline</li><li>Open separate projects in different tabs</li><li>Zoom in and out</li><li>Inspect an image at actual size</li><li>Fit the image to the window</li><li>Choose Screen Glow or Floppy Days</li></ul></article>
+<article style="--paint:#cd5973"><h3>Projects and export</h3><ul><li>Start with a blank canvas</li><li>Import an image from your device</li><li>Save an editable project</li><li>Reopen a saved project</li><li>Export a PNG or JPEG</li><li>Export a WebP image</li></ul></article>
+</div></section>`;
 
 const plus = `
 <section class="studio">

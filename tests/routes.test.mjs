@@ -105,3 +105,12 @@ test('Plus showcases ten tools before pricing and keeps the original fishing art
   for (const name of ["Precision selections","Color replacement","Clone and Heal","Object removal","Levels and Curves","Layer masks","Adjustment layers","Layer styles","Alignment and spacing","Batch conversion"]) assert.ok(section.includes(name),name);
   assert.match(html, /<figure class="catch"><img src="\/assets\/export.webp"[^>]+>\s*<\/figure>/);
 });
+
+test('Homepage ends with six free feature cards, separate from Plus', async () => {
+  const home = await (await fetchPage('/')).text();
+  const block = home.split('<h2 id="free-title">Forever Free</h2>')[1].split('</section>')[0];
+  assert.equal(block.match(/<article /g).length, 6);
+  assert.equal(new Set(block.match(/<li>[^<]+<\/li>/g)).size, 36);
+  assert.doesNotMatch(block, /Lasso|Magic Wand|Color replacement|Clone|Heal|Object removal|Curves|Layer masks|Adjustment layers|Layer styles|Alignment and spacing|Batch|watermark/i);
+  assert.ok(!(await (await fetchPage('/plus')).text()).includes('Forever Free'));
+});
