@@ -97,3 +97,11 @@ test('local Finger Paint wordmark and plain tab titles', async () => {
   assert.equal((await font.arrayBuffer()).byteLength, 6224);
   assert.match(await (await fetchPage('/assets/finger-paint-OFL.txt')).text(), /SIL OPEN FONT LICENSE/i);
 });
+
+test('Plus showcases ten tools before pricing and keeps the original fishing artwork', async () => {
+  const html = await (await fetchPage('/plus')).text();
+  const section = html.split('<section id="tools"')[1].split('</section>')[0];
+  assert.equal(section.match(/<h2>/g).length, 10);
+  for (const name of ["Precision selections","Color replacement","Clone and Heal","Object removal","Levels and Curves","Layer masks","Adjustment layers","Layer styles","Alignment and spacing","Batch conversion"]) assert.ok(section.includes(name),name);
+  assert.match(html, /<figure class="catch"><img src="\/assets\/export.webp"[^>]+>\s*<\/figure>/);
+});

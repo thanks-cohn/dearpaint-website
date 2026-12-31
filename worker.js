@@ -68,10 +68,9 @@ footer{border-top:1px solid #d9dbd3;padding:30px 0;margin-top:70px;display:flex;
 .skip{position:absolute;top:-80px;left:5%;padding:12px;background:#fff;z-index:2}
 .skip:focus{top:8px}
 .studio,.upgrade,.bench{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:5%;padding:5% 0}
-.studio h1{font-size:clamp(50px,7vw,94px);max-width:10ch}
+.studio h1{font-size:clamp(40px,6vw,84px);max-width:12ch}
 .catch{margin:0;background-color:#bfe3da;background-image:radial-gradient(#61978b80 1px,transparent 1px);background-size:18px 18px;border-radius:24px;position:relative;aspect-ratio:1}
-.catch img,.catch svg{position:absolute;width:100%;height:100%;object-fit:contain}
-.catch img{inset:7%;width:86%;height:86%}
+.catch img{position:absolute;object-fit:contain;inset:7%;width:86%;height:86%}
 .bench{align-items:start;gap:0 6%;padding-top:0}
 .bench>div{border-top:1px solid #99aa9e;padding:32px 0}
 .bench .kicker{color:#34685b}
@@ -112,17 +111,25 @@ const homepage = `
 
 const plus = `
 <section class="studio">
- <div><span class="kicker">DearPaint+ &nbsp; / &nbsp; The extra tools</span>
- <h1>Keep the good bits.</h1>
- <p class="lead">Trace a tricky outline, touch up an old photo or convert a whole folder’s worth of images. All in the editor you know, with your artwork on your device.</p>
- <a class="btn" href="#tools">Meet the tools ↓</a> <a href="#upgrade">How to upgrade</a></div>
+ <div><span class="kicker">DearPaint+ &nbsp; / &nbsp; Editing toolkit</span>
+ <h1>Advanced image editing.</h1>
+ <p class="lead">Isolate subjects, retouch photographs and build layered compositions. DearPaint+ adds precise editing controls and batch processing to your existing editor. Your files stay on your device.</p>
+ <a class="btn" href="#tools">Explore all 10 features ↓</a> <a href="#upgrade">How to upgrade</a></div>
  <figure class="catch"><img src="/assets/export.webp" alt="DearPaint’s ruler fishing for a catch" width="931" height="1000">
- <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M63 116 Q6 77 63 35 Q112 -4 204 24 Q285 53 244 99 L201 108 L202 147 Q341 13 387 89 L376 325 Q414 397 254 390 Q112 396 54 347 Q-4 320 52 254 Z" fill="none" stroke="#244c43" stroke-width="2" stroke-dasharray="6 5"/><path d="M337 252l54 31-24 5 12 24-13 7-12-25-17 16Z" fill="white" stroke="#20241f" stroke-width="4"/></svg></figure>
+</figure>
 </section>
-<section id="tools" class="bench"><div><span class="kicker">01 &nbsp; / &nbsp; Lasso</span><h2>Follow the outline.</h2><p>Draw a selection around a flower, a face or the curve of a fishing rod. Leave the rest of the picture alone.</p></div>
-<div><span class="kicker">02 &nbsp; / &nbsp; Clone</span><h2>Borrow a little texture.</h2><p>Pick up a patch of clear sky and paint it over a stray wire. Or repeat a favorite detail elsewhere in the picture.</p></div>
-<div><span class="kicker">03 &nbsp; / &nbsp; Heal</span><h2>Clean up a scan.</h2><p>Touch up dust spots and small blemishes so the repair blends into the surrounding photo.</p></div>
-<div><span class="kicker">04 &nbsp; / &nbsp; Batch conversion</span><h2>Finish the whole set.</h2><p>Turn a set of images into the format you need in one go. Skip opening and exporting each file by hand.</p></div></section>
+<section id="tools" class="bench" aria-label="DearPaint+ features">
+<div><span class="kicker">01 &nbsp; / &nbsp; Selection</span><h2>Precision selections</h2><p>Trace a subject with Lasso, select similar pixels with Magic Wand or isolate a color range. Feather the edge for a softer cutout.</p></div>
+<div><span class="kicker">02 &nbsp; / &nbsp; Color</span><h2>Color replacement</h2><p>Change the color of a product or turn a solid background color into transparency for a reusable logo.</p></div>
+<div><span class="kicker">03 &nbsp; / &nbsp; Retouching</span><h2>Clone and Heal</h2><p>Sample a clean area with Clone to rebuild a missing texture. Use Heal to blend small repairs into a scanned photograph.</p></div>
+<div><span class="kicker">04 &nbsp; / &nbsp; Retouching</span><h2>Object removal</h2><p>Brush over a distracting detail with Remove to fill the area using surrounding image content.</p></div>
+<div><span class="kicker">05 &nbsp; / &nbsp; Tone</span><h2>Levels and Curves</h2><p>Read the histogram, set black and white points with Levels, then use Curves to lift shadows while preserving highlights.</p></div>
+<div><span class="kicker">06 &nbsp; / &nbsp; Compositing</span><h2>Layer masks</h2><p>Hide or reveal parts of a layer without erasing pixels. Refine the boundary between two photos as you blend them together.</p></div>
+<div><span class="kicker">07 &nbsp; / &nbsp; Color</span><h2>Adjustment layers</h2><p>Fine-tune exposure, color balance or saturation on a separate layer. Revisit the settings later or clip the correction to one layer.</p></div>
+<div><span class="kicker">08 &nbsp; / &nbsp; Design</span><h2>Layer styles</h2><p>Add a stroke, shadow, glow or gradient overlay. Copy the style to another layer to keep titles and graphics consistent.</p></div>
+<div><span class="kicker">09 &nbsp; / &nbsp; Layout</span><h2>Alignment and spacing</h2><p>Group related layers, align their edges or centers and distribute elements evenly across a layout.</p></div>
+<div><span class="kicker">10 &nbsp; / &nbsp; Batch Studio</span><h2>Batch conversion</h2><p>Resize a set of product photos, apply a text watermark and export them as WebP with the same quality settings.</p></div>
+</section>
 <section id="upgrade" class="upgrade"><img loading="lazy" width="1000" height="1000" src="/assets/layers.webp" alt=""><div>
 <span class="kicker">DearPaint+ &nbsp; / &nbsp; Up to three installations</span>
 <h2>$2.99 USD · one-time purchase</h2>
@@ -221,7 +228,7 @@ const support = `
 <p>Never post recovery codes, private keys, card details, receipts containing personal information or artwork in public. Only share an installation ID if requested through a verified private support channel; it is available under <strong>Restore purchase → Advanced support → Show installation ID</strong>. See the <a href="/privacy">Privacy Policy</a> for data and rights information.</p></article>`;
 
 const pages = new Map([
-  ['/plus', ['DearPaint+ | Selection, retouching and batch conversion', 'Select by hand, retouch small details and convert groups of images locally in DearPaint.', plus]],
+  ['/plus', ['DearPaint+ | Advanced image editing', 'Select by hand, retouch small details and convert groups of images locally in DearPaint.', plus]],
   ['/', ['DearPaint | Make a little masterpiece.', 'Draw, edit and export images locally with DearPaint.', homepage]],
   ['/privacy', ['Privacy Policy | DearPaint', 'How DearPaint handles local editing, website visits and optional licensing data.', privacy]],
   ['/terms', ['Terms of Service | DearPaint', 'DearPaint usage terms and optional purchase conditions.', terms]],
