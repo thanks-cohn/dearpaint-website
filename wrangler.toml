@@ -6,5 +6,5 @@ routes = [{ pattern = "dearpaint.online", custom_domain = true }]
 
 [[rules]]
 type = "Data"
-globs = ["**/*.webp"]
+globs = ["**/*.webp", "**/*.png"]
 fallthrough = true

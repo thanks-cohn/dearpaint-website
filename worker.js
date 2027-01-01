@@ -1,3 +1,4 @@
+import socialPreview from './assets/dearpaint.png.png';
 import editor from './assets/01-editor.webp';
 import preview from './assets/02-preview.webp';
 import hero from './assets/hero.webp';
@@ -7,7 +8,9 @@ import exportArt from './assets/export.webp';
 
 const origin = 'https://dearpaint.online';
 const chromeStore = 'https://chromewebstore.google.com/detail/dearpaint/mmaccjgofofoeeldfdcceccojnflmiep';
+const socialImage = origin + '/assets/dearpaint.png.png';
 const assets = new Map([
+  ['/assets/dearpaint.png.png', socialPreview],
   ['/assets/01-editor.webp', editor],
   ['/assets/02-preview.webp', preview],
   ['/assets/hero.webp', hero],
@@ -326,7 +329,7 @@ const headers = {
 };
 function html(path, title, description, content, canonical = true) {
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title +
-    '</title><meta name="description" content="' + description + '">' + (canonical ? '<link rel="canonical" href="' + origin + path + '">' : '<meta name="robots" content="noindex">') +
+    '</title><meta name="description" content="' + description + '">' + (canonical ? '<link rel="canonical" href="' + origin + path + '"><meta property="og:type" content="website"><meta property="og:title" content="' + title + '"><meta property="og:description" content="' + description + '"><meta property="og:url" content="' + origin + path + '"><meta property="og:image" content="' + socialImage + '"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1216"><meta property="og:image:height" content="1293"><meta property="og:image:alt" content="DearPaint mascot artwork"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '"><meta name="twitter:description" content="' + description + '"><meta name="twitter:image" content="' + socialImage + '">' : '<meta name="robots" content="noindex">') +
     '<style>' + css + '</style></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><header><a class="brand" href="/" aria-label="DearPaint"><span>D</span><span>e</span><span>a</span><span>r</span><span>P</span><span>a</span><span>i</span><span>n</span><span>t</span></a>' +
     nav(path, 'primary-nav') + '</header><main id="main">' + content + '</main><footer><span>© 2026 DearPaint</span>' +
     nav(path, 'footer-links', true) + '</footer></div></body></html>';
@@ -353,7 +356,7 @@ export default {
         'Link':'</assets/finger-paint-OFL.txt>; rel="license"', 'Cache-Control':'public, max-age=86400'}});
     }
     if (assets.has(path)) return new Response(request.method === 'HEAD' ? null : assets.get(path), {
-      headers: {...headers, 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400, no-transform'},
+      headers: {...headers, 'Content-Type': path.endsWith('.png') ? 'image/png' : 'image/webp', 'Cache-Control': 'public, max-age=86400, no-transform'},
     });
     if (path === '/for-reviewers') {
       return new Response(request.method === 'HEAD' ? null :

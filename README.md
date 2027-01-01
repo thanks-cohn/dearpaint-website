@@ -14,3 +14,5 @@ The site does not initiate checkout or verify a payment; both Checkout returns a
 ## Preview image
 
 The tracked homepage editor preview is `assets/01-editor.webp`. Upload a replacement WebP to [the main-branch assets directory](https://github.com/thanks-cohn/dearpaint-website/upload/main/assets) using the same filename, then redeploy `dearpaint-site`. The existing DearPaint+ effect preview (`assets/02-preview.webp`) is separate. The official install shortcut is https://dearpaint.online/chrome-store (permanent HTTP 308 redirect).
+
+The link-sharing preview is separate from the editor screenshot: upload a replacement PNG to `assets/dearpaint.png.png` and redeploy. Public canonical pages advertise it via Open Graph and Twitter card metadata. The private reviewer guide does not advertise a social card.

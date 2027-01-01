@@ -127,3 +127,17 @@ test('official Chrome Store links and permanent redirect', async () => {
     }
   }
 });
+
+
+test('uploaded social preview is served unchanged and advertised on public pages', async () => {
+ const path = '/assets/dearpaint.png.png';
+ const r = await fetchPage(path);
+ assert.equal(r.status, 200); assert.equal(r.headers.get('content-type'), 'image/png');
+ assert.deepEqual(Buffer.from(await r.arrayBuffer()), readFileSync(new URL('../' + path.slice(1), import.meta.url)));
+ for (const page of ['/', '/plus', '/support', '/privacy', '/terms']) {
+  const body = await (await fetchPage(page)).text();
+  assert.ok(body.includes('property="og:image" content="' + site + path + '"'));
+  assert.ok(body.includes('name="twitter:image" content="' + site + path + '"'));
+ }
+ assert.doesNotMatch(await (await fetchPage('/for-reviewers')).text(), /property="og:image"/);
+});
