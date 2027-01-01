@@ -115,3 +115,15 @@ test('Homepage ends with six free feature cards, separate from Plus', async () =
   for (const tool of ["Lasso","Magic Wand","Clone","align and distribute","masks","Bézier"]) assert.ok(block.includes(tool));
   assert.ok((await (await fetchPage('/plus')).text()).includes('Free For All!'));
 });
+
+
+test('official Chrome Store links and permanent redirect', async () => {
+  const listing = 'https://chromewebstore.google.com/detail/dearpaint/mmaccjgofofoeeldfdcceccojnflmiep';
+  for (const path of ['/', '/support']) assert.ok((await (await fetchPage(path)).text()).includes('href="' + listing + '"'));
+  for (const path of ['/chrome-store', '/chrome-store/', '/chrome-store?source=website']) {
+    for (const method of ['GET', 'HEAD']) {
+      const r = await fetchPage(path, {method});
+      assert.equal(r.status, 308); assert.equal(r.headers.get('location'), listing);
+    }
+  }
+});
