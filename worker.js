@@ -6,6 +6,7 @@ import layers from './assets/layers.webp';
 import exportArt from './assets/export.webp';
 
 const origin = 'https://dearpaint.online';
+const chromeStore = 'https://chromewebstore.google.com/detail/dearpaint/mmaccjgofofoeeldfdcceccojnflmiep';
 const assets = new Map([
   ['/assets/01-editor.webp', editor],
   ['/assets/02-preview.webp', preview],
@@ -150,7 +151,7 @@ const features = [
 const homepage = `
 <section class="hero"><div><span class="kicker">DearPaint · Chrome extension</span><h1>Make a little<br><em>masterpiece.</em></h1>
 <p class="lead">Sketch, color and edit photos in a Chrome tab. Work offline, keep your layers editable and export without a watermark. Your artwork stays on your device.</p>
-<a class="btn" href="#how">How it works</a><a class="btn alt" href="/plus">Explore DearPaint+</a></div>
+<a class="btn" href="${chromeStore}">Add to Chrome — Free</a><a class="btn alt" href="#how">How it works</a><a class="btn alt" href="/plus">Explore DearPaint+</a></div>
 <div class="art"><img src="/assets/hero.webp" width="940" height="1000" alt="DearPaint original mascot artwork" decoding="async"></div></section>
 <div id="how" class="section-label kicker">How it works</div>
 <section class="features" aria-label="Editor features">${features.map(([name, title, detail], i) =>
@@ -289,7 +290,7 @@ const reviewGuide = `
 const support = `
 <article class="policy"><h1>Support</h1><p class="lead">Get started, keep your work safe and recover DearPaint+ access.</p>
 <h2 id="install">Install and open DearPaint</h2>
-<ol><li>Install the official DearPaint extension when it becomes available in the Chrome Web Store. On first installation, Chrome opens this welcome website once.</li><li>Click Chrome’s Extensions (puzzle piece) menu and pin DearPaint for easy access.</li><li>Click the DearPaint icon to launch a new editor tab. You can open independent editor tabs for different projects.</li><li>Open or import a local image, draw and edit using layers, then save your project or export PNG, JPEG or WebP. Save before closing a tab.</li></ol>
+<ol><li><a href="${chromeStore}">Install the official DearPaint extension from the Chrome Web Store</a>. On first installation, Chrome opens this welcome website once.</li><li>Click Chrome’s Extensions (puzzle piece) menu and pin DearPaint for easy access.</li><li>Click the DearPaint icon to launch a new editor tab. You can open independent editor tabs for different projects.</li><li>Open or import a local image, draw and edit using layers, then save your project or export PNG, JPEG or WebP. Save before closing a tab.</li></ol>
 <p>If the editor does not open, check that DearPaint is enabled in <strong>chrome://extensions</strong>. Save open work before restarting Chrome. Avoid clearing extension data as a troubleshooting first step.</p>
 <h2 id="editing">Editing and files</h2>
 <p>Choose Screen Glow or Floppy Days in the editor’s appearance controls; both use the same editing canvas. Use undo and layer controls to revise your work. Save a project if you need editable layers later; export an image when you need a finished file. Check your browser’s download or save location for exported files.</p>
@@ -341,6 +342,7 @@ export default {
     }
     const path = url.pathname;
     if (url.protocol === 'http:') return redirect(origin + path);
+    if (path === '/chrome-store' || path === '/chrome-store/') return redirect(chromeStore);
     if (path === '/dearpaint' || path === '/dearpaint/') return redirect(origin + '/');
     if (['/plus/', '/privacy/', '/terms/', '/support/', '/for-reviewers/'].includes(path)) return redirect(origin + path.slice(0, -1));
     if (path === '/assets/finger-paint.ttf' || path === '/assets/finger-paint-OFL.txt') {
