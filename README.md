@@ -10,3 +10,7 @@ Official landing, first-install welcome, privacy, terms and support site for htt
 - See [website release verification and store checklist](docs/website-verification.md).
 
 The site does not initiate checkout or verify a payment; both Checkout returns and the first installation open the same public homepage. The published offer is an optional $2.99 USD one-time purchase through standard Stripe Checkout. Tinker and Company is the merchant of record. Only the extension can start Checkout. Verify the deployed disclosures before enabling public admission.
+
+## Preview image
+
+The tracked homepage editor preview is `assets/01-editor.webp`. Upload a replacement WebP to [the main-branch assets directory](https://github.com/thanks-cohn/dearpaint-website/upload/main/assets) using the same filename, then redeploy `dearpaint-site`. The existing DearPaint+ effect preview (`assets/02-preview.webp`) is separate. The official install shortcut is https://dearpaint.online/chrome-store (permanent HTTP 308 redirect).
